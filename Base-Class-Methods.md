@@ -1,3 +1,4 @@
+# Cadquery methods by class
 
 |--- |--- |--- |--- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
 ||Compound|Edge|Face|Plane|Shape|Solid|Vector|Vertex|Wire||||
