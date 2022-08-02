@@ -1,6 +1,6 @@
 # Cadquery methods by class
 
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
 | | Compound | Edge | Face | Plane | Shape | Solid | Vector | Vertex | Wire | | | | 
 | Area | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ | ✓ | area | | | 
 | BoundingBox | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ | ✓ | | | | 
@@ -231,4 +231,3 @@
 | x | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ | add to Vertex | build_common | | 
 | y | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ | add to Vertex | build_common | | 
 | z | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ | add to Vertex | build_common | | 
-
