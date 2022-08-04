@@ -12,7 +12,7 @@
 * add a list of `joints` to Solid and Compound classes
 * add a new assembly "solver" that converts joints into constraints then calls the existing solver
 * get live 3d documentation going
-* add logging
+* ~~add logging~~
 * add try blocks to intercept OpenCascade exceptions
 * add new user documentation
 * add cheatsheet
