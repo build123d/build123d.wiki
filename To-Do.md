@@ -4,6 +4,8 @@ Direct API layer
 * build custom Direct API layer with monkey-patched base class methods
 * Add position and rotation properties with setters to Shape
 * Hide all legacy Location changing methods
+* add colour property to Shape
+* add material property to Solid
 
 Joints
 * add a new `Joint` class (?) with:
@@ -16,6 +18,13 @@ Joints
   * Ball.
 * add a list of `joints` to Shape
 * add a new assembly "solver" that converts joints into constraints then calls the existing solver
+
+Group
+* create an alternative to Assembly class called Group
+* sub-class of Compound
+* use anytree (https://anytree.readthedocs.io/en/2.8.0/index.html) to implement the tree structure
+* the `add()` method looks to see if an instance of the object is already in the Group and if so creates a new HShape with a link to the original object to save on storage
+* change (how?) cq-editor to accept AIS_ColoredShape or TDocStd_Document directly enable display of coloured objects
 
 Documentation
 * get live 3d documentation going
