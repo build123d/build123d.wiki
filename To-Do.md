@@ -17,7 +17,6 @@ Joints
   * Planar. ...
   * Ball.
 * add a list of `joints` to Shape
-* add a new assembly "solver" that converts joints into constraints then calls the existing solver
 
 Group
 * create an alternative to Assembly class called Group
@@ -25,7 +24,7 @@ Group
 * use anytree (https://anytree.readthedocs.io/en/2.8.0/index.html) to implement the tree structure
 * the `add()` method looks to see if an instance of the object is already in the Group and if so creates a new HShape with a link to the original object to save on storage
 * change (how?) cq-editor to accept AIS_ColoredShape or TDocStd_Document directly enable display of coloured objects
-* new `solver()` (or similar) method to convert Joint references into constraints and solves them to position parts
+* add a new Group "solver" that converts joints into constraints then calls the existing solver
 
 Documentation
 * get live 3d documentation going
