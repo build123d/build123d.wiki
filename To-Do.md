@@ -37,4 +37,5 @@ Misc Features
 * add BuildSurface
 * verify that extrude linear works with non-planar faces
 * add a function/operator that creates "hull" points - i.e. points of interest when two or more objects are hulled together (2D only). These points are able to be used for line building
+* add an extrude to face function that extrudes one face at a time (there seems to be a bug in OCCT with multiple simultaneous faces)
 
