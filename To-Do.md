@@ -6,6 +6,7 @@ Direct API layer
 * Hide all legacy Location changing methods
 * add colour property to Shape
 * add material property to Solid
+* refactor Plane to be based on gp_Pln
 
 Joints
 * add a new `Joint` class (?) with:
