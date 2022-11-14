@@ -1,12 +1,12 @@
 # build123d To Do List
 
 Direct API layer
-* build custom Direct API layer with monkey-patched base class methods
-* Add position and rotation properties with setters to Shape
-* Hide all legacy Location changing methods
+* ~~build custom Direct API layer with monkey-patched base class methods~~ done
+* ~~Add position and rotation properties with setters to Shape~~ done
+* ~~Hide all legacy Location changing methods~~ they are too useful and will remain
 * add colour property to Shape
 * add material property to Solid
-* refactor Plane to be based on gp_Pln
+* ~~refactor Plane to be based on gp_Pln~~ done
 
 Joints
 * add a new `Joint` class (?) with:
@@ -19,18 +19,18 @@ Joints
   * Ball.
 * add a list of `joints` to Shape
 
-Group
-* create an alternative to Assembly class called Group
+Assembly
+* try to follow the OCCT Assembly
 * sub-class of Compound
 * use anytree (https://anytree.readthedocs.io/en/2.8.0/index.html) to implement the tree structure
-* the `add()` method looks to see if an instance of the object is already in the Group and if so creates a new HShape with a link to the original object to save on storage
+* the `add()` method looks to see if an instance of the object is already in the Assembly and if so creates a new HShape with a link to the original object to save on storage
 * change (how?) cq-editor to accept AIS_ColoredShape or TDocStd_Document directly enable display of coloured objects
-* add a new Group "solver" that converts joints into constraints then calls the existing solver
+* add a new Assembly "solver" that converts joints into constraints then calls the existing solver
 
 Documentation
 * get live 3d documentation going
 * add new user documentation
-* add cheatsheet
+* ~~add cheatsheet~~ done
 
 Misc Features
 * ~~add logging~~
