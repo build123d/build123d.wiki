@@ -9,7 +9,7 @@ Direct API layer
 * ~~refactor Plane to be based on gp_Pln~~ done
 
 Joints
-* add a new `Joint` class (?) with:
+* ~~add a new `Joint` class (?) with~~: done
   * Rigid. A rigid joint fixes two components to one another. ...
   * Revolute. A revolute joint has a single rotational degree of freedom, much like a hinge. ...
   * Slider. A slider joint has a single translational degree of freedom. ...
@@ -17,7 +17,7 @@ Joints
   * Pin Slot. ...
   * Planar. ...
   * Ball.
-* add a list of `joints` to Shape
+* ~~add a list of `joints` to Shape~~ done, added to Solid and Compound
 
 Assembly
 * try to follow the OCCT Assembly
