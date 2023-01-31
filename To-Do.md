@@ -26,7 +26,7 @@ Assembly
 * ~~the `add()` method looks to see if an instance of the object is already in the Assembly and if so creates a new HShape with a link to the original object to save on storage~~ HShape isn't appropriate see `make_instance` below
 * change (how?) cq-editor to accept AIS_ColoredShape or TDocStd_Document directly enable display of coloured objects
 * add a new Assembly "solver" that converts joints into constraints then calls the existing solver
-* add a new `Shape.make_instance` method that creates a copy of the Shape but replaces the TShape with a pointer to self's TShape.
+* ~~add a new `Shape.make_instance` method that creates a copy of the Shape but replaces the TShape with a pointer to self's TShape.~~ done although copy.copy() does this as a shallow copy.
 
 Documentation
 * get live 3d documentation going
