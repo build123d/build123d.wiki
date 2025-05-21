@@ -9,6 +9,7 @@ A dedicated builder for constructing and managing complex assemblies.
 * Components are easily accessible and referable by name for scripting, modification, or introspection.
 * Designed to scale to complex mechanical systems, such as robotic arms or gearboxes.
 * Automatic BOM generation.
+* Tracking: [Issue #231](https://github.com/gumyr/build123d/issues/231)
 
 ## BuildSurface: Non-Planar Surface Modeling
 
