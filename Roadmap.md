@@ -42,6 +42,7 @@ An intelligent dimensioning assistant for technical drawings.
 * Supports placement of extension lines and chained or baseline dimensions using layout rules.
 * Forms the basis for generating manufacturing drawings or guiding constraint systems.
 * Intended to reduce user effort in manual dimension specification while ensuring full geometric clarity.
+* Tracking: [Issue #278](https://github.com/gumyr/build123d/issues/278)
 
 ## Projection System
 
@@ -50,6 +51,8 @@ A robust, general-purpose projection operator for 2D and 3D geometry.
 * Supports projection of edges, wires, or faces onto arbitrary target surfaces or planes.
 * Handles complex and curved projection targets without failure.
 * Designed to support use cases such as etching, engraving, trace geometry, and drafting views.
+* Tracking: [Issue #149](https://github.com/gumyr/build123d/issues/149)
+* Tracking: [Issue #563](https://github.com/gumyr/build123d/issues/563)
 
 ## Integrated Constraint Solver
 
@@ -59,6 +62,7 @@ Adds symbolic and constraint-based modeling capabilities.
 * Constraints such as lengths, angles, and alignments are resolved automatically when the builder finishes.
 * Enables parametric models that are adjustable after creation without needing manual recomputation.
 * Lays groundwork for constraint-based sketching and intelligent placement.
+* Tracking: [Issue #169](https://github.com/gumyr/build123d/issues/169)
 
 ## Sheet Metal Tools
 
@@ -78,6 +82,7 @@ Feature-aware mirroring system.
 * Ensures symmetry by replicating functional equivalents rather than just mirrored shapes.
 * Facilitates robust duplication of complex features like assemblies, cutouts, and patterns.
 * Integrates with metadata or naming to maintain mirrored relationships during updates.
+* Tracking: [Issue #965](https://github.com/gumyr/build123d/issues/965)
 
 ## Material System
 
