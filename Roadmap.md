@@ -68,6 +68,7 @@ Dedicated tools and operators for sheet metal design and unfolding.
 * Includes unfolding logic to generate flat patterns for laser cutting or CNC bending.
 * Incorporates a customizable K-factor or bend allowance model for realistic fabrication simulation.
 * Can export DXF or SVG flat patterns for CAM workflows.
+* Tracking: [Issue #305](https://github.com/gumyr/build123d/issues/305)
 
 ## Intelligent Mirroring
 
