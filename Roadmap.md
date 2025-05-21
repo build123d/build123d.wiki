@@ -108,12 +108,14 @@ Adds a solid-level operation to compute the convex hull of BREP shapes.
 
 ## Feature Recognition from Mesh Files
 
-This feature enables the conversion of mesh-based geometry (e.g., STL or OBJ files) into high-level BREP representations, by recognizing and reconstructing analytical surfaces such as planes, cylinders, spheres, and cones from tessellated data. By analyzing the input mesh contiguous patches of triangles with similar curvature or orientation would be identified enabling the fit of best-matching analytic surfaces (e.g., cylindrical or planar) to these patches using geometric fitting techniques. The resulting object should remain watertight. The resulting reverse engineering physical parts would be an editable, parametric solid(s).
-* Incorporate tools like:
-* Use geometric clustering and surface fitting algorithms (e.g., RANSAC, least squares).
-* Open3D, trimesh, or pymeshlab for mesh segmentation.
-* OpenCascade’s GeomAPI_PointsToSurface or custom regression for surface reconstruction.
-* Enable round-tripping: e.g., export → STL → feature recognition → BREP → edit → export.
+This feature enables the conversion of mesh-based geometry (e.g., STL or OBJ files) into high-level BREP representations by recognizing and reconstructing analytical surfaces—such as planes, cylinders, spheres, and cones—from tessellated input data. By analyzing the mesh for contiguous patches of triangles with similar curvature or orientation, the system can fit best-matching analytic surfaces to those regions using geometric fitting techniques. The resulting solid should remain watertight and suitable for downstream modeling as a fully editable, parametric BREP.
+
+Implementation tools and techniques may include:
+
+* Geometric clustering and surface fitting algorithms (e.g., RANSAC, least squares).
+* Mesh segmentation using libraries such as Open3D, trimesh, or pymeshlab.
+* Surface reconstruction via OpenCascade tools (e.g., GeomAPI_PointsToSurface) or custom fitting.
+* Support for full round-tripping workflows: BREP → mesh export → recognition → BREP.
 * Tracking: [Issue #103](https://github.com/gumyr/build123d/issues/103)
 
 
