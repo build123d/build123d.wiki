@@ -50,6 +50,12 @@ An intelligent dimensioning assistant for technical drawings.
 * Intended to reduce user effort in manual dimension specification while ensuring full geometric clarity.
 * Tracking: [Issue #278](https://github.com/gumyr/build123d/issues/278)
 
+[Experta](https://github.com/nilp0inter/experta) is a lightweight, Python-native rule engine based on the Rete algorithm, making it a strong candidate for implementing drafting and dimensioning standards in a CAD system like build123d. It allows you to define rules declaratively using @Rule decorators and encode best practices such as “dimension all visible edges,” “avoid crossing extension lines,” or “prefer inside dimensions when clear.” These rules operate over facts, which can represent geometry (e.g., edges, holes, dimensions) extracted from your 2D drawings.
+
+Since Experta is pure Python, it integrates cleanly with build123d geometry logic. You can use facts to track geometry and computed properties, and rules can call methods like a.intersect(b) or perform custom layout logic. The Rete algorithm ensures efficient matching even as the number of facts and rules grows.
+
+While it lacks extensive documentation and is no longer actively maintained, its simplicity, transparency, and direct compatibility with Python code make it well-suited to building a symbolic, extensible expert system for intelligent, standards-compliant dimensioning decisions.
+
 ## Projection System
 
 A robust, general-purpose projection operator for 2D and 3D geometry.
