@@ -135,7 +135,7 @@ To support reuse and standardization of material data across CAD and simulation 
 This package will support `build123d`'s material system and enable consistent, high-quality material metadata for visualization, simulation, and documentation workflows across the open-source CAD ecosystem.
 
 <details>
-<summary>📄 Example JSON Material Entry</summary>
+<summary>Example JSON Material Entry</summary>
 
 ````json
 {
@@ -165,7 +165,7 @@ This package will support `build123d`'s material system and enable consistent, h
 
 </details>
 
-<details> <summary>🧰 JSON Schema Definition</summary>
+<details> <summary>JSON Schema Definition</summary>
 
 ````json
 {
