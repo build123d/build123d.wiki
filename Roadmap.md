@@ -137,7 +137,7 @@ This package will support `build123d`'s material system and enable consistent, h
 <details>
 <summary>📄 Example JSON Material Entry</summary>
 
-```json
+````json
 {
   "name": "Aluminum 6061",
   "category": "Metal",
@@ -160,11 +160,14 @@ This package will support `build123d`'s material system and enable consistent, h
     "pbr": "Three.js MeshStandardMaterial approximation"
   },
   "license": "CC-BY-4.0"
-}```
+}
+````
+
 </details>
 
 <details> <summary>🧰 JSON Schema Definition</summary>
-```json
+
+````json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Material Entry",
@@ -243,7 +246,9 @@ This package will support `build123d`'s material system and enable consistent, h
       "description": "Usage license for the entry"
     }
   }
-}```
+}
+````
+
 </details>
 
 ## BREP Convex Hull Operation
