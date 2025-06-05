@@ -106,6 +106,34 @@ Provides a structured way to assign and track material properties.
 * May integrate with part metadata for BOM generation and simulation.
 * Tracking: [Issue #598](https://github.com/gumyr/build123d/issues/598)
 
+### Extended Proposal: Shared Material Data Package
+
+To support reuse and standardization of material data across CAD and simulation tools, we propose the creation of a separate, open-source **PyPI package** dedicated to storing common material properties in a structured format.
+
+**Key Features:**
+
+- **Python package** (e.g., `material-data`) that includes:
+  - **Physical properties**: density, tensile strength, Young’s modulus, thermal conductivity, etc.
+  - **Visual appearance properties**: base color, metallic, roughness — suitable for PBR rendering.
+  
+- **JSON-based format** with a well-defined schema:
+  - Lightweight, readable, and compatible with any Python application.
+  - Easily extensible to include additional fields like emissive color, opacity, or index of refraction.
+
+- **PBR values** derived from the [Three.js MeshStandardMaterial](https://threejs.org/docs/#api/en/materials/MeshStandardMaterial) model, ensuring compatibility with glTF export and real-time renderers.
+
+- **Physical properties** potentially sourced from:
+  - Curated values from engineering material databases (e.g., MatWeb, Matmatch).
+  - Linked identifiers (where available) from the [Materials Project](https://materialsproject.org), enabling traceability and scientific alignment.
+
+- **Alias support** for common names, UNS numbers, and trade designations (e.g., "6061-T6", "A96061", "Aluminum 6061").
+
+- **Optional utility API** for:
+  - Querying by name or category.
+  - Exporting data to other formats (e.g., `.FCMat` for FreeCAD, glTF-compatible material blocks, or tabular BOMs).
+
+This package will support `build123d`'s material system and enable consistent, high-quality material metadata for visualization, simulation, and documentation workflows across the open-source CAD ecosystem.
+
 ## BREP Convex Hull Operation
 
 Adds a solid-level operation to compute the convex hull of BREP shapes.
