@@ -160,8 +160,8 @@ This package will support `build123d`'s material system and enable consistent, h
     "pbr": "Three.js MeshStandardMaterial approximation"
   },
   "license": "CC-BY-4.0"
-}
-</details> ```
+}```
+</details>
 
 <details> <summary>🧰 JSON Schema Definition</summary>
 ```json
