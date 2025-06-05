@@ -161,9 +161,10 @@ This package will support `build123d`'s material system and enable consistent, h
   },
   "license": "CC-BY-4.0"
 }
-</details> 
+</details> ```
 
 <details> <summary>🧰 JSON Schema Definition</summary>
+```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Material Entry",
@@ -242,7 +243,7 @@ This package will support `build123d`'s material system and enable consistent, h
       "description": "Usage license for the entry"
     }
   }
-}
+}```
 </details>
 
 ## BREP Convex Hull Operation
