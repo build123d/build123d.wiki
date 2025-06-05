@@ -134,6 +134,116 @@ To support reuse and standardization of material data across CAD and simulation 
 
 This package will support `build123d`'s material system and enable consistent, high-quality material metadata for visualization, simulation, and documentation workflows across the open-source CAD ecosystem.
 
+<details>
+<summary>📄 Example JSON Material Entry</summary>
+
+```json
+{
+  "name": "Aluminum 6061",
+  "category": "Metal",
+  "aliases": ["6061-T6", "A96061", "Al-Mg-Si"],
+  "UNS": "A96061",
+  "properties": {
+    "density": 2.7,
+    "tensile_strength": 310,
+    "youngs_modulus": 68.9,
+    "thermal_conductivity": 167,
+    "melting_point": 582
+  },
+  "appearance": {
+    "base_color": [0.913, 0.921, 0.925],
+    "metallic": 1.0,
+    "roughness": 0.2
+  },
+  "sources": {
+    "physical": "makeitfrom.com",
+    "pbr": "Three.js MeshStandardMaterial approximation"
+  },
+  "license": "CC-BY-4.0"
+}
+</details> 
+<details> <summary>🧰 JSON Schema Definition</summary>
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Material Entry",
+  "type": "object",
+  "required": ["name", "category", "properties", "appearance"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The common name of the material"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["Metal", "Plastic", "Composite", "Ceramic", "Wood", "Other"]
+    },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Common alternate names or identifiers"
+    },
+    "UNS": {
+      "type": ["string", "null"],
+      "description": "Unified Numbering System ID (if applicable)"
+    },
+    "properties": {
+      "type": "object",
+      "required": ["density"],
+      "properties": {
+        "density": { "type": "number", "description": "g/cm^3" },
+        "tensile_strength": { "type": "number", "description": "MPa" },
+        "youngs_modulus": { "type": "number", "description": "GPa" },
+        "thermal_conductivity": { "type": "number", "description": "W/m·K" },
+        "melting_point": {
+          "oneOf": [
+            { "type": "number", "description": "Celsius" },
+            { "type": "string", "enum": ["N/A", "Unknown"] }
+          ]
+        }
+      }
+    },
+    "appearance": {
+      "type": "object",
+      "required": ["base_color", "metallic", "roughness"],
+      "properties": {
+        "base_color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 4,
+          "description": "RGB or RGBA values in linear space"
+        },
+        "metallic": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "physical": { "type": "string" },
+        "pbr": { "type": "string" }
+      }
+    },
+    "license": {
+      "type": "string",
+      "description": "Usage license for the entry"
+    }
+  }
+}
+</details>
+
 ## BREP Convex Hull Operation
 
 Adds a solid-level operation to compute the convex hull of BREP shapes.
