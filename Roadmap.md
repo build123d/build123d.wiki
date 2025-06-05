@@ -162,6 +162,7 @@ This package will support `build123d`'s material system and enable consistent, h
   "license": "CC-BY-4.0"
 }
 </details> 
+
 <details> <summary>🧰 JSON Schema Definition</summary>
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
