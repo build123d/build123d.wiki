@@ -139,27 +139,82 @@ This package will support `build123d`'s material system and enable consistent, h
 
 ````json
 {
-  "name": "Aluminum 6061",
-  "category": "Metal",
-  "aliases": ["6061-T6", "A96061", "Al-Mg-Si"],
-  "UNS": "A96061",
-  "properties": {
-    "density": 2.7,
-    "tensile_strength": 310,
-    "youngs_modulus": 68.9,
-    "thermal_conductivity": 167,
-    "melting_point": 582
-  },
-  "appearance": {
-    "base_color": [0.913, 0.921, 0.925],
-    "metallic": 1.0,
-    "roughness": 0.2
-  },
-  "sources": {
-    "physical": "makeitfrom.com",
-    "pbr": "Three.js MeshStandardMaterial approximation"
-  },
-  "license": "CC-BY-4.0"
+  "6061": {
+    "T6": {
+      "den": {
+        "val": 0.098,
+        "unit": {
+          "numerator": ["pound"],
+          "denominator": ["inches_cubed"]
+        },
+        "source": "MatWeb",
+        "notes": "Density at room temperature"
+      },
+      "yield_str": {
+        "val": 35000,
+        "unit": {
+          "numerator": ["pound"],
+          "denominator": ["inches_squared"]
+        },
+        "source": "MatWeb",
+        "notes": "Typical for extruded shapes"
+      },
+      "ult_str": {
+        "val": 38000,
+        "unit": {
+          "numerator": ["pound"],
+          "denominator": ["inches_squared"]
+        },
+        "source": "MatWeb"
+      },
+      "elongation": {
+        "val": 0.08,
+        "unit": null,
+        "notes": "8% elongation before fracture"
+      },
+      "moe": {
+        "val": 10300000,
+        "unit": {
+          "numerator": ["pound"],
+          "denominator": ["inches_squared"]
+        },
+        "source": "MatWeb",
+        "notes": "Modulus of Elasticity"
+      },
+      "pr": {
+        "val": 0.33,
+        "unit": null,
+        "source": "Matmatch"
+      },
+      "thermal_cond": {
+        "val": 167,
+        "unit": {
+          "numerator": ["Watt"],
+          "denominator": ["meter", "Kelvin"]
+        },
+        "source": "Matmatch"
+      },
+      "cte": {
+        "val": 2.4e-5,
+        "unit": {
+          "numerator": ["1"],
+          "denominator": ["Kelvin"]
+        },
+        "source": "ASM Handbook",
+        "notes": "Coefficient of thermal expansion"
+      },
+      "appearance": {
+        "base_color": [0.913, 0.921, 0.925],
+        "metallic": 1.0,
+        "roughness": 0.2
+      },
+      "meta": {
+        "source": "KittyCAD, MatWeb, ASM",
+        "license": "CC-BY-4.0",
+        "notes": "Popular aerospace aluminum alloy"
+      }
+    }
+  }
 }
 ````
 
@@ -170,80 +225,84 @@ This package will support `build123d`'s material system and enable consistent, h
 ````json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Material Entry",
+  "$id": "https://example.com/material.schema.json",
+  "title": "Material Database Schema",
   "type": "object",
-  "required": ["name", "category", "properties", "appearance"],
-  "properties": {
-    "name": {
-      "type": "string",
-      "description": "The common name of the material"
-    },
-    "category": {
-      "type": "string",
-      "enum": ["Metal", "Plastic", "Composite", "Ceramic", "Wood", "Other"]
-    },
-    "aliases": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Common alternate names or identifiers"
-    },
-    "UNS": {
-      "type": ["string", "null"],
-      "description": "Unified Numbering System ID (if applicable)"
-    },
-    "properties": {
+  "description": "Top-level dictionary of materials keyed by alloy name.",
+  "patternProperties": {
+    "^[a-zA-Z0-9 _\\-]+$": {
       "type": "object",
-      "required": ["density"],
-      "properties": {
-        "density": { "type": "number", "description": "g/cm^3" },
-        "tensile_strength": { "type": "number", "description": "MPa" },
-        "youngs_modulus": { "type": "number", "description": "GPa" },
-        "thermal_conductivity": { "type": "number", "description": "W/m·K" },
-        "melting_point": {
-          "oneOf": [
-            { "type": "number", "description": "Celsius" },
-            { "type": "string", "enum": ["N/A", "Unknown"] }
-          ]
+      "description": "Dictionary of tempers for the material",
+      "patternProperties": {
+        "^[a-zA-Z0-9 _\\-]+$": {
+          "type": "object",
+          "description": "Material properties for this alloy-temper",
+          "properties": {
+            "den": { "$ref": "#/$defs/scalarProperty" },
+            "yield_str": { "$ref": "#/$defs/scalarProperty" },
+            "ult_str": { "$ref": "#/$defs/scalarProperty" },
+            "elongation": { "$ref": "#/$defs/scalarProperty" },
+            "moe": { "$ref": "#/$defs/scalarProperty" },
+            "pr": { "$ref": "#/$defs/scalarProperty" },
+            "cte": { "$ref": "#/$defs/scalarProperty" },
+            "thermal_cond": { "$ref": "#/$defs/scalarProperty" },
+            "specific_heat": { "$ref": "#/$defs/scalarProperty" },
+            "electrical_cond": { "$ref": "#/$defs/scalarProperty" },
+            "hardness": { "$ref": "#/$defs/scalarProperty" },
+            "fatigue_str": { "$ref": "#/$defs/scalarProperty" },
+            "machinability": { "$ref": "#/$defs/scalarProperty" },
+            "cost_index": { "$ref": "#/$defs/scalarProperty" },
+            "corrosion": { "type": "string" },
+            "appearance": {
+              "type": "object",
+              "properties": {
+                "base_color": {
+                  "type": "array",
+                  "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+                  "minItems": 3,
+                  "maxItems": 4
+                },
+                "metallic": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+                "roughness": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+              },
+              "required": ["base_color", "metallic", "roughness"]
+            },
+            "meta": {
+              "type": "object",
+              "properties": {
+                "source": { "type": "string" },
+                "license": { "type": "string" },
+                "notes": { "type": "string" }
+              }
+            }
+          }
         }
       }
-    },
-    "appearance": {
+    }
+  },
+  "$defs": {
+    "scalarProperty": {
       "type": "object",
-      "required": ["base_color", "metallic", "roughness"],
+      "required": ["val"],
       "properties": {
-        "base_color": {
-          "type": "array",
-          "items": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
+        "val": { "type": "number" },
+        "unit": {
+          "type": "object",
+          "properties": {
+            "numerator": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "denominator": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
           },
-          "minItems": 3,
-          "maxItems": 4,
-          "description": "RGB or RGBA values in linear space"
+          "required": ["numerator", "denominator"]
         },
-        "metallic": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "roughness": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        }
+        "source": { "type": "string" },
+        "notes": { "type": "string" }
       }
-    },
-    "sources": {
-      "type": "object",
-      "properties": {
-        "physical": { "type": "string" },
-        "pbr": { "type": "string" }
-      }
-    },
-    "license": {
-      "type": "string",
-      "description": "Usage license for the entry"
     }
   }
 }
