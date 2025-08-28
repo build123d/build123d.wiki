@@ -6,13 +6,13 @@ Two common patterns that users attempt in build123d currently don’t behave as 
 
 ```python
 with BuildLine() as l:
-    TangentArc(e1, e2, radius)              # could produce multiple Edges
+    TangentRadiusArc(e1, e2, radius)        # could produce multiple Edges
 
 with BuildSketch() as skt:
     Rectangle(1, 1).moved(Pos(3, 4))        # move applied after creation
 ```
 
-- **Case 1:** `TangentArc` returns multiple `Edge` objects. Today they are immediately injected into the active builder, even if the user intended to transform or filter them first.
+- **Case 1:** `TangentRadiusArc` returns multiple `Edge` objects. Today they are immediately injected into the active builder, even if the user intended to transform or filter them first.
 - **Case 2:** A primitive like `Rectangle` is created and then transformed (`.moved(...)`). Currently the primitive is already committed to the builder before the move, so the user gets the wrong result.
 
 Users also expect dependency-chaining to work seamlessly:
@@ -169,9 +169,9 @@ A full rewrite isn’t necessary. The change can be introduced gradually:
   ```python
   Rectangle(1, 1).moved(Pos(3, 4))
   ```
-- Handles multi-output primitives like `TangentArc` correctly, even when filtered:  
+- Handles multi-output primitives like `TangentRadiusArc` correctly, even when filtered:  
   ```python
-  TangentArc(e1, e2, r).sort_by(Edge.length)[0]
+  TangentRadiusArc(e1, e2, r).sort_by(Edge.length)[0]
   ```
 - Enables dependency queries inside builders:  
   ```python
