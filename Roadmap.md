@@ -66,7 +66,7 @@ A robust, general-purpose projection operator for 2D and 3D geometry.
 * Tracking: [Issue #149](https://github.com/gumyr/build123d/issues/149)
 * Tracking: [Issue #563](https://github.com/gumyr/build123d/issues/563)
 
-## ~~Integrated Constraint Solver~~ done, see https://build123d.readthedocs.io/en/latest/tutorial_constraints.html
+## ~~Integrated Constraint Solver~~ done, see [Drawing with Constraints](https://build123d.readthedocs.io/en/latest/tutorial_constraints.html)
 ***
 
 
