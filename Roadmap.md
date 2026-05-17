@@ -66,7 +66,9 @@ A robust, general-purpose projection operator for 2D and 3D geometry.
 * Tracking: [Issue #149](https://github.com/gumyr/build123d/issues/149)
 * Tracking: [Issue #563](https://github.com/gumyr/build123d/issues/563)
 
-## Integrated Constraint Solver
+## ~~Integrated Constraint Solver~~ done, see https://build123d.readthedocs.io/en/latest/tutorial_constraints.html
+***
+
 
 Adds symbolic and constraint-based modeling capabilities.
 
@@ -329,5 +331,3 @@ Implementation tools and techniques may include:
 * Surface reconstruction via OpenCascade tools (e.g., GeomAPI_PointsToSurface) or custom fitting.
 * Support for full round-tripping workflows: BREP → mesh export → recognition → BREP.
 * Tracking: [Issue #103](https://github.com/gumyr/build123d/issues/103)
-
-
