@@ -331,3 +331,5 @@ Implementation tools and techniques may include:
 * Surface reconstruction via OpenCascade tools (e.g., GeomAPI_PointsToSurface) or custom fitting.
 * Support for full round-tripping workflows: BREP → mesh export → recognition → BREP.
 * Tracking: [Issue #103](https://github.com/gumyr/build123d/issues/103)
+
+Partially complete, see [STL Reconstruction](https://build123d.readthedocs.io/en/latest/import_export.html#stl-reconstruction)
