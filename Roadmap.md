@@ -98,7 +98,7 @@ Feature-aware mirroring system.
 * Integrates with metadata or naming to maintain mirrored relationships during updates.
 * Tracking: [Issue #965](https://github.com/gumyr/build123d/issues/965)
 
-## Material System
+## ~~Material System~ done, see [Material Tutorial](https://build123d.readthedocs.io/en/latest/tutorial_materials.html)
 
 Provides a structured way to assign and track material properties.
 
