@@ -95,9 +95,9 @@ tangent to it, so the profile is smooth. Cut it with the point upward relative
 to the print orientation. Tested on build123d 0.12.
 
 
-## Dovetail join
+### Dovetail join
 
-Profile for male and female dovetail joins
+Profile func for male and female dovetail joins
 
 ```python
 from dataclasses import dataclass
@@ -171,7 +171,7 @@ if __name__ == "__main__":
 
 ```
 
-## Warren truss
+### Warren truss
 
 Profile for a [Warren truss](https://en.wikipedia.org/wiki/Warren_truss) (standard triagular truss) with square ends.
 
